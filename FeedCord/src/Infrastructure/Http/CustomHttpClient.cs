@@ -41,10 +41,12 @@ namespace FeedCord.Infrastructure.Http
                 
                 response = await _innerClient.SendAsync(request);
 
+#if false // Fails on deep attempts, disable for now.
                 if (!response.IsSuccessStatusCode)
                 {
                     response = await TryAlternativeAsync(url, response);
                 }
+#endif
 
                 return response;
             }
