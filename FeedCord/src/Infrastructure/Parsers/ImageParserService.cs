@@ -106,6 +106,7 @@ namespace FeedCord.Infrastructure.Parsers
             if (string.IsNullOrWhiteSpace(pageUrl))
                 return string.Empty;
 
+#if false // Disable image download, we know it does not work for my feed.
             try
             {
                 // Download HTML
@@ -131,6 +132,7 @@ namespace FeedCord.Infrastructure.Parsers
             {
                 _logger.LogWarning(ex, "Error scraping image from webpage: {PageUrl}", pageUrl);
             }
+#endif
 
             return string.Empty;
         }
